@@ -18,50 +18,54 @@ $posts = Post::tutti($pdo, $utenteId);
     <?php include 'navbar.php'; ?>
 
     <header class="banner">
-        <div class="banner-strisce"></div>
-        <div class="banner-info">
-            <div class="dentro">
-                <div class="avatar">J</div>
-                <div>
-                    <h1>r/JuveCommunity</h1>
-                    <p>Pareri sui giocatori della Juventus, di oggi e di ieri</p>
-                </div>
+        <div class="banner-dentro">
+            <div class="avatar">J</div>
+            <div>
+                <h1>r/JuveCommunity</h1>
+                <p>Pareri sui giocatori della Juventus, di oggi e di ieri</p>
             </div>
+            <a href="<?= $utenteId !== null ? 'inserisci.php' : 'login.php' ?>" class="btn-crea">+ Crea un post</a>
         </div>
     </header>
 
     <div class="layout">
         <section class="feed">
             <?php if (count($posts) === 0): ?>
-                <div class="post"><p>Ancora nessun post. Scrivi tu il primo!</p></div>
+                <div class="vuoto">Ancora nessun post. Scrivi tu il primo!</div>
             <?php endif; ?>
 
             <?php foreach ($posts as $p): ?>
                 <article class="post" id="post-<?= $p->getId() ?>">
-                    <div class="post-meta">
-                        <span class="flair ruolo"><?= htmlspecialchars($p->getRuolo()) ?></span>
-                        <span class="flair periodo"><?= htmlspecialchars($p->getPeriodo()) ?></span>
-                        <span>Pubblicato da <strong>u/<?= htmlspecialchars($p->getAutore() ?? 'admin') ?></strong> · <?= $p->getDataFormattata() ?></span>
-                    </div>
-
-                    <h2 class="post-titolo"><?= htmlspecialchars($p->getGiocatore()) ?></h2>
-                    <p class="post-testo"><?= nl2br(htmlspecialchars($p->getParere())) ?></p>
-
-                    <div class="post-azioni">
+                    <div class="rail">
                         <?php if ($utenteId !== null): ?>
-                            <form method="post" action="vota.php" class="form-voti">
+                            <form method="post" action="vota.php">
                                 <input type="hidden" name="id" value="<?= $p->getId() ?>">
                                 <button type="submit" name="voto" value="su"
-                                        class="btn-voto <?= $p->getMioVoto() === 1 ? 'su-attivo' : '' ?>"
-                                        title="Pollice su">👍 <?= $p->getVotiSu() ?></button>
+                                        class="voto <?= $p->getMioVoto() === 1 ? 'su-attivo' : '' ?>"
+                                        title="Pollice su">
+                                    <span class="ico">👍</span><span class="num"><?= $p->getVotiSu() ?></span>
+                                </button>
                                 <button type="submit" name="voto" value="giu"
-                                        class="btn-voto <?= $p->getMioVoto() === -1 ? 'giu-attivo' : '' ?>"
-                                        title="Pollice giù">👎 <?= $p->getVotiGiu() ?></button>
+                                        class="voto <?= $p->getMioVoto() === -1 ? 'giu-attivo' : '' ?>"
+                                        title="Pollice giù">
+                                    <span class="ico">👎</span><span class="num"><?= $p->getVotiGiu() ?></span>
+                                </button>
                             </form>
                         <?php else: ?>
-                            <span class="voti-lettura">👍 <?= $p->getVotiSu() ?></span>
-                            <span class="voti-lettura">👎 <?= $p->getVotiGiu() ?></span>
+                            <div class="voto-lettura"><span class="ico">👍</span><span class="num"><?= $p->getVotiSu() ?></span></div>
+                            <div class="voto-lettura"><span class="ico">👎</span><span class="num"><?= $p->getVotiGiu() ?></span></div>
                         <?php endif; ?>
+                    </div>
+
+                    <div class="corpo">
+                        <div class="post-meta">
+                            <span class="flair ruolo"><?= htmlspecialchars($p->getRuolo()) ?></span>
+                            <span class="flair periodo"><?= htmlspecialchars($p->getPeriodo()) ?></span>
+                            <span class="autore">u/<?= htmlspecialchars($p->getAutore() ?? 'admin') ?> · <?= $p->getDataFormattata() ?></span>
+                        </div>
+
+                        <h2 class="post-titolo"><?= htmlspecialchars($p->getGiocatore()) ?></h2>
+                        <p class="post-testo"><?= nl2br(htmlspecialchars($p->getParere())) ?></p>
 
                         <details class="segnala">
                             <summary>⚑ Segnala un problema</summary>
@@ -80,18 +84,22 @@ $posts = Post::tutti($pdo, $utenteId);
 
         <aside class="sidebar">
             <div class="box">
-                <h3>Info community</h3>
-                <p>Qui si discute dei giocatori della Juventus, del presente e del passato. Scegli un giocatore, racconta la sua carriera o una singola annata e dì la tua.</p>
-                <p class="conteggio"><strong><?= count($posts) ?></strong> post</p>
-                <a href="<?= $utenteId !== null ? 'inserisci.php' : 'login.php' ?>" class="btn-link pieno">Crea un post</a>
+                <div class="box-testa">Info community</div>
+                <div class="box-corpo">
+                    <p>Qui si discute dei giocatori della Juventus, del presente e del passato. Scegli un giocatore, racconta la sua carriera o una singola annata e dì la tua.</p>
+                    <p class="conteggio"><strong><?= count($posts) ?></strong> post</p>
+                    <a href="<?= $utenteId !== null ? 'inserisci.php' : 'login.php' ?>" class="btn-link pieno">Crea un post</a>
+                </div>
             </div>
             <div class="box">
-                <h3>Regole</h3>
-                <ol>
-                    <li>Rispetta gli altri tifosi.</li>
-                    <li>Resta in tema: solo giocatori della Juventus.</li>
-                    <li>Niente spam.</li>
-                </ol>
+                <div class="box-testa">Regole</div>
+                <div class="box-corpo">
+                    <ol>
+                        <li>Rispetta gli altri tifosi.</li>
+                        <li>Resta in tema: solo giocatori della Juventus.</li>
+                        <li>Niente spam.</li>
+                    </ol>
+                </div>
             </div>
         </aside>
     </div>
