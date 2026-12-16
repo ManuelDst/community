@@ -1,11 +1,15 @@
-body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; }
+[hidden] { display: none !important; }
 
+body { font-family: Arial, Helvetica, sans-serif; background: #e4e4e4; color: #1c1c1c; margin: 0; }
+
+/* Barra di navigazione */
 .navbar { background: #000; display: flex; align-items: center; gap: 8px; padding: 0 20px; }
-.navbar .logo { color: #fff; font-weight: bold; letter-spacing: 2px; margin-right: auto; padding: 16px 0; }
+.navbar .logo { color: #fff; font-weight: bold; letter-spacing: 1px; margin-right: auto; padding: 16px 0; }
 .navbar a { color: #ccc; text-decoration: none; padding: 16px 18px; }
 .navbar a:hover { color: #fff; background: #222; }
 .navbar a.attivo { color: #fff; border-bottom: 3px solid #fff; }
 
+/* Intestazione delle pagine interne */
 header.titolo { background: #111; color: #fff; text-align: center; padding: 30px 20px; }
 header.titolo h1 { margin: 0; letter-spacing: 2px; }
 header.titolo p { margin: 8px 0 0; color: #ccc; }
@@ -13,31 +17,93 @@ header.titolo p { margin: 8px 0 0; color: #ccc; }
 main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
 main.stretto { max-width: 440px; }
 
+/* Banner della community */
+.banner-strisce {
+    height: 90px;
+    background: repeating-linear-gradient(90deg, #000 0, #000 40px, #fff 40px, #fff 80px);
+    border-bottom: 1px solid #000;
+}
+.banner-info { background: #fff; border-bottom: 1px solid #ccc; }
+.banner-info .dentro { max-width: 960px; margin: 0 auto; padding: 0 20px 16px; display: flex; align-items: flex-end; gap: 16px; }
+.avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: #000; color: #fff;
+    border: 4px solid #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 2em; font-weight: bold; margin-top: -30px; flex-shrink: 0;
+}
+.banner-info h1 { margin: 0; font-size: 1.6em; }
+.banner-info p { margin: 2px 0 0; color: #666; }
+
+/* Layout home: feed + barra laterale */
+.layout { max-width: 960px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+/* Post in stile reddit */
+.post { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+.post:hover { border-color: #888; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .85em; color: #666; }
+.flair { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .85em; font-weight: bold; }
+.flair.ruolo { background: #000; color: #fff; }
+.flair.periodo { background: #e9e9e9; color: #000; border: 1px solid #bbb; }
+.post-titolo { margin: 10px 0 6px; font-size: 1.3em; }
+.post-testo { margin: 0; line-height: 1.5; }
+.post-azioni { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 14px; }
+
+/* Voti */
+.form-voti { background: none; padding: 0; box-shadow: none; display: flex; gap: 6px; }
+.btn-voto { margin: 0; background: #f2f2f2; color: #000; border: 1px solid #ccc; border-radius: 999px; padding: 6px 14px; font-size: .95em; white-space: nowrap; }
+.btn-voto:hover { background: #e2e2e2; }
+.btn-voto.su-attivo { background: #d4edda; border-color: #2e7d32; font-weight: bold; }
+.btn-voto.giu-attivo { background: #f8d7da; border-color: #b00020; font-weight: bold; }
+.voti-lettura { background: #f2f2f2; border: 1px solid #ccc; border-radius: 999px; padding: 6px 14px; font-size: .95em; white-space: nowrap; }
+
+/* Segnalazione (solo grafica) */
+details.segnala summary { cursor: pointer; color: #666; padding: 7px 10px; border-radius: 999px; font-size: .9em; list-style: none; }
+details.segnala summary::-webkit-details-marker { display: none; }
+details.segnala summary:hover { background: #eee; }
+details.segnala[open] { flex-basis: 100%; }
+.form-segnala { background: #f8f8f8; border: 1px solid #ddd; box-shadow: none; padding: 12px; margin-top: 8px; border-radius: 6px; }
+.form-segnala button { margin-top: 10px; padding: 8px 16px; }
+.segnalato { margin: 8px 0 0; color: #155724; background: #d4edda; padding: 10px 12px; border-radius: 6px; }
+
+/* Barra laterale */
+.box { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+.box h3 { margin: 0 0 10px; font-size: 1em; text-transform: uppercase; letter-spacing: 1px; }
+.box p { margin: 0 0 10px; line-height: 1.4; }
+.box ol { margin: 0; padding-left: 20px; line-height: 1.6; }
+.btn-link.pieno { display: block; text-align: center; }
+
+/* Tabelle (pagina Gestisci) */
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th { background: #000; color: #fff; text-align: left; padding: 12px; }
 td { padding: 12px; border-bottom: 1px solid #ddd; vertical-align: top; }
 tr:nth-child(even) td { background: #fafafa; }
-.numero { font-weight: bold; font-size: 1.2em; text-align: center; }
 
+/* Form */
 form { background: #fff; padding: 24px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
 label { display: block; font-weight: bold; margin: 16px 0 6px; }
-input, select, textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 1em; box-sizing: border-box; }
+label.opzione { font-weight: normal; margin: 6px 0; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 1em; box-sizing: border-box; font-family: inherit; }
+input[type=radio] { width: auto; margin-right: 8px; }
 button { margin-top: 20px; background: #000; color: #fff; border: 0; padding: 12px 28px; font-size: 1em; border-radius: 4px; cursor: pointer; }
 button:hover { background: #333; }
 
-.titolo-form { margin: 0 0 8px; font-size: 1.3em; }
+.anni { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.anni .aiuto { grid-column: 1 / -1; margin: 0; color: #666; font-size: .9em; }
+
+.titolo-form { margin: 0 0 12px; font-size: 1.3em; }
 
 .messaggio { padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; }
 .messaggio.ok { background: #d4edda; color: #155724; }
 .messaggio.errore { background: #f8d7da; color: #721c24; }
 
+/* Pulsanti di gestione */
 .form-elimina { background: none; padding: 0; box-shadow: none; }
 .btn-elimina { margin: 0; background: #b00020; padding: 8px 16px; }
 .btn-elimina:hover { background: #8a0019; }
 
 .azioni-extra { margin-top: 20px; text-align: right; }
-.btn-link { display: inline-block; background: #1a56a0; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 4px; }
-.btn-link:hover { background: #12407a; }
+.btn-link { display: inline-block; background: #000; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 4px; }
+.btn-link:hover { background: #333; }
 
 .azioni { display: flex; gap: 8px; align-items: center; }
 .btn-modifica { display: inline-block; background: #1a56a0; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 4px; }
@@ -48,10 +114,3 @@ button:hover { background: #333; }
 .link-sotto a { color: #000; font-weight: bold; }
 
 .solo-lettura { color: #999; }
-
-.form-voti { background: none; padding: 0; box-shadow: none; display: flex; gap: 6px; }
-.btn-voto { margin: 0; background: #fff; color: #000; border: 2px solid #bbb; padding: 6px 12px; white-space: nowrap; }
-.btn-voto:hover { background: #eee; }
-.btn-voto.su-attivo { background: #d4edda; border-color: #2e7d32; font-weight: bold; }
-.btn-voto.giu-attivo { background: #f8d7da; border-color: #b00020; font-weight: bold; }
-.voti-lettura { white-space: nowrap; }

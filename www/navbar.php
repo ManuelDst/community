@@ -1,6 +1,6 @@
 <?php $pagina = basename($_SERVER['SCRIPT_NAME']); ?>
 <nav class="navbar">
-    <span class="logo">⚪⚫ JUVENTUS</span>
+    <span class="logo">⚪⚫ r/JuveCommunity</span>
     <a href="index.php" class="<?= $pagina === 'index.php' ? 'attivo' : '' ?>">Home</a>
 
     <?php if (utenteLoggato()): ?>

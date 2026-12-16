@@ -5,7 +5,7 @@ class Voto
     public const GIU = -1;
 
     // Nessun voto: lo inserisce. Stesso voto: lo rimuove. Voto opposto: lo aggiorna.
-    public static function esprimi(PDO $pdo, int $giocatoreId, int $utenteId, int $valore): void
+    public static function esprimi(PDO $pdo, int $postId, int $utenteId, int $valore): void
     {
         if ($valore !== self::SU && $valore !== self::GIU) {
             throw new InvalidArgumentException('Valore del voto non valido.');
@@ -15,25 +15,25 @@ class Voto
         try {
             $stmt = $pdo->prepare(
                 "SELECT valore FROM voti
-                 WHERE giocatore_id = :g AND utente_id = :u
+                 WHERE post_id = :p AND utente_id = :u
                  FOR UPDATE"
             );
-            $stmt->execute([':g' => $giocatoreId, ':u' => $utenteId]);
+            $stmt->execute([':p' => $postId, ':u' => $utenteId]);
             $attuale = $stmt->fetchColumn();
 
             if ($attuale === false) {
                 $ins = $pdo->prepare(
-                    "INSERT INTO voti (giocatore_id, utente_id, valore) VALUES (:g, :u, :v)"
+                    "INSERT INTO voti (post_id, utente_id, valore) VALUES (:p, :u, :v)"
                 );
-                $ins->execute([':g' => $giocatoreId, ':u' => $utenteId, ':v' => $valore]);
+                $ins->execute([':p' => $postId, ':u' => $utenteId, ':v' => $valore]);
             } elseif ((int)$attuale === $valore) {
-                $del = $pdo->prepare("DELETE FROM voti WHERE giocatore_id = :g AND utente_id = :u");
-                $del->execute([':g' => $giocatoreId, ':u' => $utenteId]);
+                $del = $pdo->prepare("DELETE FROM voti WHERE post_id = :p AND utente_id = :u");
+                $del->execute([':p' => $postId, ':u' => $utenteId]);
             } else {
                 $upd = $pdo->prepare(
-                    "UPDATE voti SET valore = :v WHERE giocatore_id = :g AND utente_id = :u"
+                    "UPDATE voti SET valore = :v WHERE post_id = :p AND utente_id = :u"
                 );
-                $upd->execute([':v' => $valore, ':g' => $giocatoreId, ':u' => $utenteId]);
+                $upd->execute([':v' => $valore, ':p' => $postId, ':u' => $utenteId]);
             }
 
             $pdo->commit();

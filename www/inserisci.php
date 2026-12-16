@@ -2,39 +2,47 @@
 require 'auth.php';
 richiediLogin();
 require 'db.php';
-require 'Giocatore.php';
+require 'Post.php';
 
 $messaggio = '';
 $tipo = '';
+$bozza = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $giocatore = Giocatore::daForm($_POST, null, (int)$_SESSION['utente_id']);
-    $errori = $giocatore->errori();
+    // L'autore viene dalla sessione, non dal form
+    $nuovo = Post::daForm($_POST, null, (int)$_SESSION['utente_id']);
+    $errori = $nuovo->errori();
 
     if ($errori) {
         $messaggio = implode(' ', $errori);
         $tipo = 'errore';
+        $bozza = $nuovo; // il form resta compilato
     } else {
-        $giocatore->salva($pdo);
-        $messaggio = 'Giocatore aggiunto con successo!';
+        $nuovo->salva($pdo);
+        $messaggio = 'Post pubblicato con successo!';
         $tipo = 'ok';
     }
 }
+
+$post = $bozza;
+$azione = 'inserisci.php';
+$bottone = 'Pubblica post';
+$idPost = null;
 ?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gestisci - Community Juventus</title>
+    <title>Gestisci - r/JuveCommunity</title>
     <link rel="stylesheet" href="stile.css">
 </head>
 <body>
     <?php include 'navbar.php'; ?>
 
     <header class="titolo">
-        <h1>GESTISCI LA COMMUNITY</h1>
-        <p>Da qui puoi aggiungere nuovi giocatori, modificarli o eliminarli</p>
+        <h1>GESTISCI I TUOI POST</h1>
+        <p>Da qui puoi scrivere nuovi post, modificarli o eliminarli</p>
     </header>
 
     <main>
@@ -42,30 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="messaggio <?= $tipo ?>"><?= htmlspecialchars($messaggio) ?></div>
         <?php endif; ?>
 
-        <form method="post" action="inserisci.php">
-            <h2 class="titolo-form">➕ Aggiungi un nuovo giocatore</h2>
-
-            <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" maxlength="100" required>
-
-            <label for="ruolo">Ruolo</label>
-            <select id="ruolo" name="ruolo" required>
-                <?php foreach (Giocatore::RUOLI as $r): ?>
-                    <option value="<?= $r ?>"><?= $r ?></option>
-                <?php endforeach; ?>
-            </select>
-
-            <label for="numero_maglia">Numero di maglia</label>
-            <input type="number" id="numero_maglia" name="numero_maglia" min="1" max="99" required>
-
-            <label for="descrizione">Descrizione</label>
-            <textarea id="descrizione" name="descrizione" rows="5" required></textarea>
-
-            <button type="submit">Aggiungi giocatore</button>
-        </form>
+        <h2 class="titolo-form">➕ Scrivi un nuovo post</h2>
+        <?php include 'form_post.php'; ?>
 
         <p class="azioni-extra">
-            <a href="gestisci.php" class="btn-link">Modifica o elimina giocatori</a>
+            <a href="gestisci.php" class="btn-link">Modifica o elimina i post</a>
         </p>
     </main>
 </body>
