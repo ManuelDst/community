@@ -1,0 +1,57 @@
+body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; }
+
+.navbar { background: #000; display: flex; align-items: center; gap: 8px; padding: 0 20px; }
+.navbar .logo { color: #fff; font-weight: bold; letter-spacing: 2px; margin-right: auto; padding: 16px 0; }
+.navbar a { color: #ccc; text-decoration: none; padding: 16px 18px; }
+.navbar a:hover { color: #fff; background: #222; }
+.navbar a.attivo { color: #fff; border-bottom: 3px solid #fff; }
+
+header.titolo { background: #111; color: #fff; text-align: center; padding: 30px 20px; }
+header.titolo h1 { margin: 0; letter-spacing: 2px; }
+header.titolo p { margin: 8px 0 0; color: #ccc; }
+
+main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+main.stretto { max-width: 440px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th { background: #000; color: #fff; text-align: left; padding: 12px; }
+td { padding: 12px; border-bottom: 1px solid #ddd; vertical-align: top; }
+tr:nth-child(even) td { background: #fafafa; }
+.numero { font-weight: bold; font-size: 1.2em; text-align: center; }
+
+form { background: #fff; padding: 24px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+label { display: block; font-weight: bold; margin: 16px 0 6px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 1em; box-sizing: border-box; }
+button { margin-top: 20px; background: #000; color: #fff; border: 0; padding: 12px 28px; font-size: 1em; border-radius: 4px; cursor: pointer; }
+button:hover { background: #333; }
+
+.titolo-form { margin: 0 0 8px; font-size: 1.3em; }
+
+.messaggio { padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; }
+.messaggio.ok { background: #d4edda; color: #155724; }
+.messaggio.errore { background: #f8d7da; color: #721c24; }
+
+.form-elimina { background: none; padding: 0; box-shadow: none; }
+.btn-elimina { margin: 0; background: #b00020; padding: 8px 16px; }
+.btn-elimina:hover { background: #8a0019; }
+
+.azioni-extra { margin-top: 20px; text-align: right; }
+.btn-link { display: inline-block; background: #1a56a0; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 4px; }
+.btn-link:hover { background: #12407a; }
+
+.azioni { display: flex; gap: 8px; align-items: center; }
+.btn-modifica { display: inline-block; background: #1a56a0; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 4px; }
+.btn-modifica:hover { background: #12407a; }
+.annulla { margin-left: 16px; color: #555; }
+
+.link-sotto { text-align: center; margin-top: 16px; }
+.link-sotto a { color: #000; font-weight: bold; }
+
+.solo-lettura { color: #999; }
+
+.form-voti { background: none; padding: 0; box-shadow: none; display: flex; gap: 6px; }
+.btn-voto { margin: 0; background: #fff; color: #000; border: 2px solid #bbb; padding: 6px 12px; white-space: nowrap; }
+.btn-voto:hover { background: #eee; }
+.btn-voto.su-attivo { background: #d4edda; border-color: #2e7d32; font-weight: bold; }
+.btn-voto.giu-attivo { background: #f8d7da; border-color: #b00020; font-weight: bold; }
+.voti-lettura { white-space: nowrap; }
